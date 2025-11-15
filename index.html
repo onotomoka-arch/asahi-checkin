@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旭小学校 研究発表会 受付</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f2f0ff;
+      padding: 20px;
+      text-align: center;
+    }
+    .box {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      width: 100%;
+      font-size: 18px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #574fed; }
+  </style>
+
+  <script>
+    function sendCheckIn() {
+      const school = document.getElementById("school").value;
+      const name = document.getElementById("name").value;
+
+      if (!school || !name) {
+        alert("学校名とお名前を入力してください。");
+        return;
+      }
+
+      // GoogleフォームのIDを使って送信
+      const googleFormURL =
+        "https://docs.google.com/forms/d/e/1FAIpQLScZBpFSotIE7LHYrh7KAzBQ4y52e4zK49Tq-SY0mFnzgejy7A/formResponse";
+
+      const formData =
+        `entry.720697723=${encodeURIComponent(school)}&entry.1639788623=${encodeURIComponent(name)}`;
+
+      fetch(googleFormURL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData
+      });
+
+      alert("受付が完了しました！");
+    }
+  </script>
+</head>
+
+<body>
+  <h1>旭小学校 研究発表会 受付</h1>
+  <div class="box">
+    <input id="school" placeholder="学校名（例：旭小学校）">
+    <input id="name" placeholder="お名前">
+    <button onclick="sendCheckIn()">受付する</button>
+  </div>
+</body>
+</html>
